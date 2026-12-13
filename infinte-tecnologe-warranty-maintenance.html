@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الضمان والصيانة | infifte-spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#e8e8e8;
+    --navy:#13205c;
+    --blue-light:#2bb0ff;
+    --blue-dark:#0c1f73;
+    --violet-light:#9a4bff;
+    --violet-dark:#4a1a8f;
+    --purple:#7c3aed;
+    --muted:#a0a0a0;
+    --muted-light:#9499b3;
+    --bg:#0f0f0f;
+    --card:#1a1a1a;
+    --border:#333333;
+    --amber:#c8870a;
+    --amber-bg:#fdf3e3;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Cairo',sans-serif;margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ===== Header ===== */
+  header.hero{
+    padding:56px 0 30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .logo-mark{width:240px;height:auto;margin:0 auto 6px;display:block;}
+  .wordmark{
+    font-size:clamp(28px,5vw,42px);
+    font-weight:900;
+    letter-spacing:-0.5px;
+    margin-top:8px;
+  }
+  .wordmark .w1{color:var(--ink);}
+  .wordmark .w2{
+    background:linear-gradient(90deg,var(--purple),var(--violet-light));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub-online{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    color:var(--muted-light);
+    font-family:'Cairo',sans-serif;
+    font-weight:600;
+    letter-spacing:6px;
+    font-size:14px;
+    margin-top:10px;
+  }
+  .sub-online::before,.sub-online::after{content:"";width:46px;height:1px;background:var(--border);}
+  .tagline{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    letter-spacing:2.5px;
+    font-weight:500;
+  }
+  .page-title{
+    margin-top:34px;
+    font-size:clamp(22px,3.4vw,30px);
+    font-weight:800;
+    color:var(--ink);
+  }
+  .page-lead{
+    max-width:560px;margin:14px auto 0;
+    color:var(--muted);
+    font-size:15.5px;
+  }
+
+  /* pill nav */
+  nav.pillnav{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:10px;
+    margin-top:30px;
+    position:sticky; top:14px; z-index:20;
+  }
+  nav.pillnav a{
+    text-decoration:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--navy);
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    padding:10px 20px;
+    border-radius:999px;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  nav.pillnav a:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(90deg,var(--blue-light),var(--violet-light));
+    color:#fff;
+    border-color:transparent;
+  }
+
+  /* ===== sections ===== */
+  section{padding:74px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 44px;}
+  .eyebrow{
+    font-family:'Cairo',sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:3px; color:var(--purple); margin-bottom:10px;
+  }
+  .eyebrow.blue{color:var(--blue-dark);}
+  .section-title{font-size:clamp(22px,3.2vw,30px);font-weight:800;}
+  .section-sub{margin-top:12px;color:var(--muted);font-size:15px;}
+
+  /* stat cards row */
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px;}
+  .stat-card{
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:24px 20px; text-align:center; box-shadow:var(--shadow);
+  }
+  .stat-card .icon{
+    width:42px;height:42px;margin:0 auto 12px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--blue-light),var(--violet-light));
+  }
+  .stat-card .icon svg{width:22px;height:22px;stroke:#fff;}
+  .stat-card .num{font-family:'Cairo',sans-serif;font-weight:900;font-size:22px;}
+  .stat-card .lbl{color:var(--muted);font-size:13.5px;margin-top:4px;}
+
+  /* include / exclude */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:28px 26px; box-shadow:var(--shadow);
+  }
+  .panel h3{
+    font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .panel.include h3{color:var(--blue-dark);}
+  .panel.exclude h3{color:var(--amber);}
+  .panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;}
+  .panel li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink);}
+  .panel li .dot{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .panel.include li .dot{background:#e6f3ff;}
+  .panel.exclude li .dot{background:var(--amber-bg);}
+  .panel li svg{width:11px;height:11px;}
+  .panel.include li svg{stroke:var(--blue-dark);}
+  .panel.exclude li svg{stroke:var(--amber);}
+
+  /* infinity cycle */
+  .cycle-wrap{margin-top:60px;}
+  .cycle-svg{width:100%;height:auto;display:block;}
+  .cycle-step text{font-family:'Cairo',sans-serif;}
+  .cycle-legend{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;
+  }
+  .cycle-legend .item{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:14px 16px;font-size:13px;color:var(--muted);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .cycle-legend .num{
+    flex:none;width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue-light),var(--violet-light));
+    color:#fff;font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cycle-legend strong{display:block;color:var(--ink);font-family:'Cairo',sans-serif;font-size:13.5px;margin-bottom:2px;}
+
+  /* maintenance compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .compare .card{
+    border-radius:20px;padding:30px 26px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .compare .card.in{
+    background:linear-gradient(165deg,var(--blue-dark),var(--blue-light));
+    color:#fff;
+  }
+  .compare .card.out{
+    background:var(--card);border:1px solid var(--border);color:var(--ink);
+  }
+  .compare .badge{
+    display:inline-block;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;
+    padding:5px 14px;border-radius:999px;margin-bottom:16px;
+  }
+  .compare .card.in .badge{background:rgba(255,255,255,.18);}
+  .compare .card.out .badge{background:var(--amber-bg);color:var(--amber);}
+  .compare .price{font-family:'Cairo',sans-serif;font-weight:900;font-size:26px;margin-bottom:6px;}
+  .compare .card.in .price{color:#fff;}
+  .compare ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;font-size:14px;}
+  .compare li{display:flex;gap:8px;align-items:flex-start;}
+  .compare li svg{width:13px;height:13px;flex:none;margin-top:3px;}
+  .compare .card.in li svg{stroke:#fff;}
+  .compare .card.out li svg{stroke:var(--purple);}
+
+  /* tips grid */
+  .tips-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+  .tip{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:20px 16px;text-align:center;box-shadow:var(--shadow);
+  }
+  .tip .icon{
+    width:38px;height:38px;margin:0 auto 10px;border-radius:10px;
+    background:linear-gradient(135deg,#eef4ff,#f4ecff);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tip .icon svg{width:18px;height:18px;stroke:var(--purple);}
+  .tip strong{display:block;font-family:'Cairo',sans-serif;font-size:14px;margin-bottom:6px;}
+  .tip span{color:var(--muted);font-size:12.5px;}
+
+  .channels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+  .channel{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:22px 18px; box-shadow:var(--shadow);
+  }
+  .channel .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue-light),var(--violet-light));display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .channel .icon svg{width:18px;height:18px;stroke:#fff;}
+  .channel strong{font-family:'Cairo',sans-serif;display:block;margin-bottom:5px;font-size:14.5px;}
+  .channel span{color:var(--muted);font-size:13px;}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .faq-q{
+    width:100%;text-align:right;background:none;border:none;cursor:pointer;
+    font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;color:var(--ink);
+    padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .faq-q .plus{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    background:#f1f1fb;display:flex;align-items:center;justify-content:center;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .faq-q .plus svg{width:12px;height:12px;stroke:var(--purple);}
+  .faq-item.open .plus{background:linear-gradient(135deg,var(--blue-light),var(--violet-light));transform:rotate(45deg);}
+  .faq-item.open .plus svg{stroke:#fff;}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    color:var(--muted);font-size:14.5px;
+  }
+  .faq-a-in{padding:0 22px 20px;}
+  .faq-item.open .faq-a{max-height:240px;}
+
+  /* contact */
+  footer{
+    background:linear-gradient(170deg,var(--blue-dark),var(--violet-dark));
+    color:#fff; padding:60px 0 30px; margin-top:30px;
+  }
+  footer .section-head .section-title,
+  footer .section-head .section-sub{color:#fff;}
+  footer .section-sub{color:rgba(255,255,255,.75);}
+  footer .eyebrow{color:#bcd6ff;}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .contact-card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;padding:20px 16px;text-align:center;
+  }
+  .contact-card .icon{
+    width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 10px;
+  }
+  .contact-card .icon svg{width:18px;height:18px;stroke:#fff;}
+  .contact-card strong{display:block;font-family:'Cairo',sans-serif;font-size:13.5px;margin-bottom:4px;}
+  .contact-card span{font-size:12.5px;color:rgba(255,255,255,.75);}
+  .foot-bottom{
+    text-align:center;margin-top:46px;padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.14);
+    font-size:12.5px;color:rgba(255,255,255,.6);
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media (max-width:880px){
+    .stat-row{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .tips-grid{grid-template-columns:repeat(2,1fr);}
+    .channels{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:repeat(2,1fr);}
+    nav.pillnav{position:static;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="logo-mark" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2bb0ff"/>
+          <stop offset="1" stop-color="#0c1f73"/>
+        </linearGradient>
+        <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a259ff"/>
+          <stop offset="1" stop-color="#4a1a8f"/>
+        </linearGradient>
+      </defs>
+      <path d="M200 20 L220 78 L280 100 L220 122 L200 180 L180 122 L120 100 L180 78 Z"
+            fill="url(#gBlue)" />
+      <path d="M300 38 L308 60 L330 68 L308 76 L300 98 L292 76 L270 68 L292 60 Z"
+            fill="url(#gViolet)" />
+      <path d="M104 132 L111 150 L130 157 L111 164 L104 182 L97 164 L78 157 L97 150 Z"
+            fill="url(#gBlue)" />
+    </svg>
+
+    <h1 class="wordmark"><span class="w1">infifte</span><span class="w2">-spark</span></h1>
+    <div class="sub-online">ONLINE</div>
+    <p class="tagline">COLLECT &nbsp;·&nbsp; CONNECT &nbsp;·&nbsp; CREATE TOGETHER</p>
+
+    <h2 class="page-title">سياسة الضمان والصيانة</h2>
+    <p class="page-lead">كل جهاز تقتنيه من infifte-spark مغطّى بدورة دعم مستمرة، من لحظة الشراء وحتى ما بعد انتهاء الضمان. هذه الصفحة تشرح كل ما تحتاج معرفته بوضوح.</p>
+
+    <nav class="pillnav">
+      <a href="#warranty">الضمان</a>
+      <a href="#cycle">رحلة الدعم</a>
+      <a href="#maintenance">الصيانة</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== WARRANTY ===== -->
+<section id="warranty">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow blue">الضمان</div>
+      <h2 class="section-title">ضمان واضح، بدون حروف صغيرة</h2>
+      <p class="section-sub">نغطي عيوب التصنيع وأي خلل غير ناتج عن سوء الاستخدام، بقطع غيار أصلية ومتابعة فنية مباشرة.</p>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg></div>
+        <div class="num"> 14 يوم </div>
+        <div class="lbl">مدة الضمان الأساسي من تاريخ الفاتورة</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="num">30 يوم</div>
+        <div class="lbl">متوسط زمن التشخيص الفني </div>
+      </div>
+      <div class="stat-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9 18l-5-5"/></svg></div>
+        <div class="num">قطع + عمالة</div>
+        <div class="lbl">تغطية كاملة بدون أي تكلفة إضافية</div>
+      </div>
+    </div>
+
+    <div class="split reveal">
+      <div class="panel include">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" stroke="#0c1f73"><path d="M20 7 9 18l-5-5"/></svg>
+          يشمله الضمان
+        </h3>
+        <ul>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg></span>عيوب التصنيع الأصلية في الجهاز أو ملحقاته الرسمية</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg></span>الأعطال الكهربائية أو الإلكترونية الداخلية غير الناتجة عن سوء استخدام</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg></span>استبدال القطع التالفة بقطع أصلية معتمدة</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg></span>تكاليف الفحص الفني والعمالة بالكامل</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg></span>استبدال فوري للجهاز إذا تكرر نفس العطل مرتين خلال أول 30 يومًا</li>
+        </ul>
+      </div>
+      <div class="panel exclude">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" stroke="#c8870a"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          لا يشمله الضمان
+        </h3>
+        <ul>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>الكسر أو الخدوش الناتجة عن السقوط أو سوء الاستخدام</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>تلف ناتج عن الماء أو السوائل أو الرطوبة الزائدة</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>فتح أو إصلاح الجهاز من جهة غير معتمدة من المتجر</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>التلف الناتج عن جهد كهربائي غير مناسب أو توصيلات خاطئة</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>عدم وجود فاتورة الشراء أو رقم تسلسلي مطابق</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CYCLE (signature element) ===== -->
+<section id="cycle" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">رحلة الدعم</div>
+      <h2 class="section-title">دورة ضمان وصيانة بلا توقف</h2>
+      <p class="section-sub">من أول بلاغ وحتى استلامك الجهاز سليمًا، نتابع معك كل خطوة حتى يعود جهازك للعمل بأفضل أداء.</p>
+    </div>
+
+    <div class="cycle-wrap reveal">
+      <svg class="cycle-svg" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cycleBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2bb0ff"/><stop offset="1" stop-color="#0c1f73"/>
+          </linearGradient>
+          <linearGradient id="cycleViolet" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a259ff"/><stop offset="1" stop-color="#4a1a8f"/>
+          </linearGradient>
+        </defs>
+        <path d="M210 70 C 90 70 90 230 210 230 C 320 230 340 150 380 150 C 420 150 440 230 550 230 C 670 230 670 70 550 70 C 440 70 420 150 380 150 C 340 150 320 70 210 70"
+              fill="none" stroke="#e8eaf3" stroke-width="3"/>
+        <path d="M210 70 C 90 70 90 230 210 230 C 320 230 340 150 380 150"
+              fill="none" stroke="url(#cycleBlue)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <path d="M380 150 C 420 150 440 70 550 70 C 670 70 670 230 550 230 C 440 230 420 150 380 150"
+              fill="none" stroke="url(#cycleViolet)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+        <!-- step nodes -->
+        <g font-family="Cairo, sans-serif">
+          <!-- 1 -->
+          <circle cx="120" cy="100" r="22" fill="url(#cycleBlue)"/>
+          <text x="120" y="106" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">١</text>
+          <text x="120" y="140" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">تواصل معنا</text>
+          <!-- 2 -->
+          <circle cx="210" cy="230" r="22" fill="url(#cycleBlue)"/>
+          <text x="210" y="236" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">٢</text>
+          <text x="210" y="266" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">تشخيص أولي</text>
+          <!-- 3 -->
+          <circle cx="330" cy="190" r="22" fill="url(#cycleBlue)"/>
+          <text x="330" y="196" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">٣</text>
+          <text x="330" y="226" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">استلام الجهاز</text>
+          <!-- 4 -->
+          <circle cx="430" cy="110" r="22" fill="url(#cycleViolet)"/>
+          <text x="430" y="116" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">٤</text>
+          <text x="430" y="84" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">فحص فني دقيق</text>
+          <!-- 5 -->
+          <circle cx="550" cy="70" r="22" fill="url(#cycleViolet)"/>
+          <text x="550" y="76" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">٥</text>
+          <text x="550" y="44" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">إصلاح / استبدال</text>
+          <!-- 6 -->
+          <circle cx="620" cy="200" r="22" fill="url(#cycleViolet)"/>
+          <text x="620" y="206" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">٦</text>
+          <text x="620" y="236" text-anchor="middle" fill="#0c1233" font-weight="700" font-size="13">تسليم ومتابعة</text>
+        </g>
+      </svg>
+
+      <div class="cycle-legend">
+        <div class="item"><span class="num">١</span><div><strong>تواصل معنا</strong>عبر الموقع أو واتساب وأرسل رقم الفاتورة ووصف العطل.</div></div>
+        <div class="item"><span class="num">٢</span><div><strong>تشخيص أولي</strong>فريق الدعم يحدد إن كانت الحالة تدخل ضمن الضمان أو الصيانة المدفوعة.</div></div>
+        <div class="item"><span class="num">٣</span><div><strong>استلام الجهاز</strong>عبر الشحن المجاني أو تسليم مباشر في أقرب فرع صيانة.</div></div>
+        <div class="item"><span class="num">٤</span><div><strong>فحص فني دقيق</strong>تقرير مفصل خلال 48 ساعة من استلام الجهاز.</div></div>
+        <div class="item"><span class="num">٥</span><div><strong>إصلاح أو استبدال</strong>باستخدام قطع غيار أصلية فقط، خلال 3 إلى 7 أيام عمل.</div></div>
+        <div class="item"><span class="num">٦</span><div><strong>تسليم ومتابعة</strong>إعادة الجهاز مع تقرير الصيانة، ومتابعة بعد أسبوع للاطمئنان.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAINTENANCE ===== -->
+<section id="maintenance">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow blue">الصيانة</div>
+      <h2 class="section-title">صيانة داخل الضمان وخارجه</h2>
+      <p class="section-sub">سواء كان جهازك مازال تحت الضمان أو انتهت مدته، فريقنا الفني يتعامل معه بنفس الجودة.</p>
+    </div>
+
+    <div class="compare reveal">
+      <div class="card in">
+        <span class="badge">داخل فترة الضمان</span>
+        <div class="price">مجانًا بالكامل</div>
+        <p style="font-size:13.5px;opacity:.85;">قطع غيار وعمالة بدون أي تكلفة</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>فحص وتشخيص مجاني بالكامل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>استبدال القطع التالفة بقطع أصلية</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>شحن استلام وتسليم مجاني داخل المدن الرئيسية</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>أولوية في طابور الإصلاح</li>
+        </ul>
+      </div>
+      <div class="card out">
+        <span class="badge">خارج فترة الضمان</span>
+        <div class="price">تكلفة معلنة وواضحة</div>
+        <p style="font-size:13.5px;color:var(--muted);">رسوم فحص رمزية + سعر القطعة المعلن + أجرة العمالة</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>رسوم فحص ثابتة تُخصم من فاتورة الإصلاح إذا تمت الموافقة</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>عرض سعر مكتوب قبل البدء في أي إصلاح</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>ضمان إضافي 90 يومًا على القطعة المستبدلة فقط</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 7 9 18l-5-5"/></svg>خصم خاص للعملاء أصحاب أكثر من جهاز مسجل</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:60px;">
+      <div class="eyebrow">صيانة دورية</div>
+      <h2 class="section-title" style="font-size:22px;">نصائح للحفاظ على جهازك بين كل صيانة وأخرى</h2>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 8v4l3 2"/></svg></div>
+        <strong>فحص كل 6 أشهر</strong>
+        <span>فحص شامل مجاني للعملاء المسجلين في تطبيق المتجر</span>
+      </div>
+      <div class="tip">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 9A8 8 0 0 0 6 5M4 15a8 8 0 0 0 14 4"/></svg></div>
+        <strong>تحديث البرامج</strong>
+        <span>حافظ على آخر إصدار للبرنامج لتجنب أعطال غير متوقعة</span>
+      </div>
+      <div class="tip">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="10" height="18" rx="2"/><path d="M9 1v2M13 1v2"/></svg></div>
+        <strong>صحة البطارية</strong>
+        <span>تجنب الشحن الزائد المستمر للحفاظ على عمر البطارية</span>
+      </div>
+      <div class="tip">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M9 4H4v5M15 20h5v-5"/></svg></div>
+        <strong>تنظيف دوري</strong>
+        <span>استخدم فقط ملحقات تنظيف معتمدة بعيدًا عن السوائل</span>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:60px;">
+      <div class="eyebrow blue">قنوات الصيانة</div>
+      <h2 class="section-title" style="font-size:22px;">اختر الطريقة الأنسب لك</h2>
+    </div>
+    <div class="channels reveal">
+      <div class="channel">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 3.15z"/></svg></div>
+        <strong>دعم عن بُعد</strong>
+        <span>لحل مشاكل البرمجيات والإعدادات مباشرة دون إرسال الجهاز</span>
+      </div>
+      <div class="channel">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></div>
+        <strong>فرع الصيانة</strong>
+        <span>تسليم الجهاز مباشرة لأقرب فرع واستلام تقرير فوري</span>
+      </div>
+      <div class="channel">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg></div>
+        <strong>الشحن من بابك</strong>
+        <span>استلام مجاني للجهاز من عنوانك وإعادته بعد الإصلاح</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">الأسئلة الشائعة</div>
+      <h2 class="section-title">عندك سؤال؟ يمكن إجابته هنا</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q">هل الضمان يغطي الاستخدام التجاري للجهاز؟<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p class="faq-a-in">الضمان الأساسي مخصص للاستخدام الشخصي. للاستخدام التجاري أو المكثف تتوفر باقة ضمان موسّعة، تواصل مع فريق المبيعات لمعرفة التفاصيل.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">فقدت فاتورة الشراء، هل أفقد الضمان؟<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p class="faq-a-in">لا، يمكن التحقق من الضمان عبر الرقم التسلسلي للجهاز من خلال حسابك على الموقع، أو بمطابقة بيانات الشراء المسجلة لدينا.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">هل يمكنني متابعة حالة طلب الصيانة أونلاين؟<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p class="faq-a-in">نعم، بمجرد فتح طلب صيانة تحصل على رقم تتبع تستخدمه لمتابعة كل مرحلة من مراحل الفحص والإصلاح والشحن لحظة بلحظة.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">هل يوجد جهاز بديل أثناء فترة الإصلاح؟<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p class="faq-a-in">في حالات الإصلاح التي تتجاوز 7 أيام عمل وضمن فئات منتجات محددة، نوفر جهازًا بديلًا حسب التوفر، وتُحدد الأهلية أثناء التشخيص الأولي.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">ماذا يحدث لو تعذر إصلاح الجهاز？<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p class="faq-a-in">إذا تعذر الإصلاح خلال فترة الضمان، يتم استبدال الجهاز بجهاز جديد من نفس الفئة ، أو رد القيمة وفق سياسة المتجر.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / FOOTER ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">تواصل معنا</div>
+      <h2 class="section-title">فريق الدعم في انتظارك</h2>
+      <p class="section-sub">لأي استفسار عن الضمان أو الصيانة، اختر القناة الأنسب لك</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <strong>واتساب الدعم الفني</strong>
+        <span><a href="https://wa.me/201061864303" target="_blank">https://wa.me/201061864303</a></span>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div>
+        <strong>البريد الإلكتروني</strong>
+        <span>infintetecnologe@gmail.com</span>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <strong>ساعات العمل</strong>
+        <span>يوميًا من 10 ص حتى 10 م</span>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <strong>فروع الصيانة</strong>
+        <span> · التجمع الخامس · الجيزة</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      © 2026 infifte-spark — جميع الحقوق محفوظة · Collect. Connect. Create together.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(el){ el.classList.remove('open'); });
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+  // reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>

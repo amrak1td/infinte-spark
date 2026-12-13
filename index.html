@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Spark — تجميعات </title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<video
+  id="pageBackgroundVideo"
+  class="page-background-video"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  aria-hidden="true"
+>
+  <source src="hero-background.mp4" type="video/mp4">
+</video>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- <img src="logo.png" alt="Infinite Spark"> -->
+    <span class="text-gradient nav-brand">Infinite Spark</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">التجميعات</a></li>
+    <li><a href="#builder">ابني جهازك</a></li>
+    <li><a href="#pc-builder-section" class="nav-accent">🔧 جمّع قطعك</a></li>
+    <li><a href="#reviews">آراء العملاء</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 السلة
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 سلة الشراء</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <div>🛒</div>
+      <p>السلة فاضية<br><small>اضف تجميعات من المتجر</small></p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>الإجمالي:</span>
+      <span id="cartTotal">0 جنيه</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">إتمام الطلب →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم الإضافة للسلة</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-visual">PC</div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> أفضل تجميعات في مصر</div>
+    <h1>تجميعات PC<br><span class="grad">بأعلى أداء</span><br>وأفضل سعر</h1>
+    <p>تجميعات مخصصة للجيمنج، المونتاج، والبرمجة. كل جهاز يتم تجميعه بدقة واختباره قبل التسليم.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">تصفح التجميعات</a>
+      <a href="#builder" class="btn-secondary">ابني جهازك</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">جهاز تم تسليمه</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">تقييم العملاء</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24h</div>
+    <div class="stat-label">ضمان الاستبدال</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="section-tag">الأجهزة المستوردة</span>
+    <h2>أحدث الأجهزة المتاحة</h2>
+    <p>كمبيوترات مكتبية ولابتوب استيراد</p>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter(this,'all')">الكل</button>
+    <button class="filter-tab" onclick="setFilter(this,'pc')">🖥️ كمبيوترات مكتبية</button>
+    <button class="filter-tab" onclick="setFilter(this,'notebook')">💻 لابتوب</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- BUILDER CTA -->
+<section id="builder">
+  <div class="builder-cta">
+    <h2>ابني تجميعتك <span class="text-gradient">بنفسك</span></h2>
+    <p>اختار الكومبوننتس اللي تناسب ميزانيتك واحتياجك</p>
+    <div class="builder-steps">
+      <div class="build-step">
+        <div class="step-num">1</div>
+        <h4>حدد الميزانية</h4>
+        <p>قولنا كام عندك وإيه هدفك من الجهاز</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">2</div>
+        <h4>اختار المكونات</h4>
+        <p>Processor, GPU, RAM, Storage</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">3</div>
+        <h4>تأكيد وتجميع</h4>
+        <p>بنتأكد من التوافق ونبدأ التجميع</p>
+      </div>
+      <div class="build-step">
+        <div class="step-num">4</div>
+        <h4>اختبار وتسليم</h4>
+        <p>Stress test كامل قبل التسليم</p>
+      </div>
+    </div>
+    <a href="https://wa.me/201061864303?text=عايز أبني تجميعة PC مخصصة" class="btn-primary" target="_blank">ابدأ دلوقتي عبر واتساب 💬</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <span class="section-tag">آراء العملاء</span>
+    <h2>عملاؤنا بيتكلموا</h2>
+    <p>أكتر من 500 عميل سعيد</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">جهاز تحفة، بيشتغل بسلاسة تامة. خدمة الأفتر سيلز ممتازة ومتعاونين جداً. أنصح كل أصحابي بيهم.</p>
+      <div class="reviewer"><div class="reviewer-avatar">أح</div><div><div class="reviewer-name">أحمد محمود</div><div class="reviewer-date">مارس 2025</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">اشتريت تجميعة جيمنج وده أحسن استثمار عملته. الجهاز بيشغل كل الألعاب الحديثة على أعلى إعدادات.</p>
+      <div class="reviewer"><div class="reviewer-avatar">مح</div><div><div class="reviewer-name">محمد حسين</div><div class="reviewer-date">فبراير 2025</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">للمونتاج العالي. الجهاز بيعمل render للمشاريع الكبيرة في وقت قياسي. استلام سريع وتغليف ممتاز.</p>
+      <div class="reviewer"><div class="reviewer-avatar">سا</div><div><div class="reviewer-name">سارة علي</div><div class="reviewer-date">يناير 2025</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PC BUILDER SECTION ===================== -->
+<section id="pc-builder-section">
+  <div class="section-header">
+    <span class="section-tag">🔧 جمّع قطعك</span>
+    <h2>ابني تجميعتك من الصفر</h2>
+    <p>اختار كل قطعة بسعرها الحقيقي من Sigma Computer وشوف الإجمالي فوراً</p>
+  </div>
+
+  <div id="pc-builder-app">
+
+    <!-- PART ROWS -->
+    <div id="builder-rows">
+
+      <!-- PROCESSOR -->
+      <div class="builder-part-row">
+        <div class="part-icon">⚙️</div>
+        <div class="part-label">
+          <span class="part-cat">المعالج (CPU)</span>
+          <span class="part-brand" id="cpu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="cpu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار المعالج —</option>
+          <optgroup label="Intel">
+            <option value="4320" data-name="Intel Core i3-12100F — Tray">I3 12100 F TRAY — 4,320 جنيه</option>
+            <option value="7440" data-name="Intel Core i5-12400F — Tray">I5 12400 F TRAY — 7,440 جنيه</option>
+            <option value="6840" data-name="Intel Core i5-12400F — Box">I5 12400 F BOX — 6,840 جنيه</option>
+            <option value="7440" data-name="Intel Core i5-12400 — Tray">I5 12400 TRAY — 7,440 جنيه</option>
+            <option value="9000" data-name="Intel Core i5-14400F — Tray">I5 14400 F TRAY — 9,000 جنيه</option>
+            <option value="10200" data-name="Intel Core i5-14400F — Box">I5 14400 F BOX — 10,200 جنيه</option>
+            <option value="22800" data-name="Intel Core i7-14700F — Tray">I7 14700 F TRAY — 22,800 جنيه</option>
+            <option value="22800" data-name="Intel Core i7-14700K — Tray">I7 14700 K TRAY — 22,800 جنيه</option>
+            <option value="12240" data-name="Intel Core i9-14900K — Tray">I9 14900 K TRAY — 12,240 جنيه</option>
+          </optgroup>
+          <optgroup label="AMD">
+            <option value="5640" data-name="AMD Ryzen 5 3400G — Tray">RYZEN 5 3400G TRAY — 5,640 جنيه</option>
+            <option value="5700" data-name="AMD Ryzen 5 5500 — Box">RYZEN 5 5500 BOX — 5,700 جنيه</option>
+            <option value="6840" data-name="AMD Ryzen 5 5600 — Tray">RYZEN 5 5600 TRAY — 6,840 جنيه</option>
+            <option value="9000" data-name="AMD Ryzen 5 5600X — Tray">RYZEN 5 5600X TRAY — 9,000 جنيه</option>
+            <option value="8520" data-name="AMD Ryzen 5 7500F — MPR">RYZEN 5 7500F MPR — 8,520 جنيه</option>
+            <option value="9840" data-name="AMD Ryzen 5 7600 — MPR">RYZEN 5 7600 MPR — 9,840 جنيه</option>
+            <option value="10920" data-name="AMD Ryzen 5 7600X — Tray">RYZEN 5 7600X TRAY — 10,920 جنيه</option>
+            <option value="6960" data-name="AMD Ryzen 5 8400F — Tray">RYZEN 5 8400F TRAY — 6,960 جنيه</option>
+            <option value="11880" data-name="AMD Ryzen 5 9500F — Tray">RYZEN 5 9500F TRAY — 11,880 جنيه</option>
+            <option value="8400" data-name="AMD Ryzen 5 5700 — Tray">RYZEN 5 5700 TRAY — 8,400 جنيه</option>
+            <option value="9960" data-name="AMD Ryzen 7 5700X — Tray">RYZEN 7 5700X TRAY — 9,960 جنيه</option>
+            <option value="14880" data-name="AMD Ryzen 7 8700G — Tray">RYZEN 7 8700G TRAY — 14,880 جنيه</option>
+            <option value="10200" data-name="AMD Ryzen 7 8700F — MPR">RYZEN 7 8700F MPR — 10,200 جنيه</option>
+            <option value="16560" data-name="AMD Ryzen 7 9700X — Tray">RYZEN 7 9700X TRAY — 16,560 جنيه</option>
+            <option value="19200" data-name="AMD Ryzen 7 9800X3D — Tray">RYZEN 7 9800X3D TRAY — 19,200 جنيه</option>
+            <option value="16560" data-name="AMD Ryzen 9 9700X — Tray">RYZEN 9 9700X TRAY — 16,560 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="cpu-price">—</div>
+      </div>
+
+      <!-- GPU -->
+      <div class="builder-part-row">
+        <div class="part-icon">🎮</div>
+        <div class="part-label">
+          <span class="part-cat">كارت الشاشة (GPU)</span>
+          <span class="part-brand" id="gpu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="gpu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار كارت الشاشة —</option>
+          <optgroup label="Gigabyte">
+            <option value="33600" data-name="Gigabyte RTX 5060 Eagle MAX OC 8GB GDDR7">RTX 5060 Eagle MAX OC 8GB GDDR7 — 33,600 جنيه</option>
+            <option value="33600" data-name="Gigabyte Eagle RTX 5060 Ti Gaming OC 8GB GDDR7">Eagle RTX 5060 Ti GAMING OC 8GB GDDR7 — 33,600 جنيه</option>
+          </optgroup>
+          <optgroup label="ASUS">
+            <option value="18000" data-name="ASUS RTX 3050 Dual 6GB GDDR6">RTX 3050 Dual 6GB GDDR6 — 18,000 جنيه</option>
+            <option value="27600" data-name="ASUS RTX 3060 8GB Dual OC GDDR6">RTX 3060 8GB Dual OC GDDR6 — 27,600 جنيه</option>
+            <option value="21600" data-name="ASUS RTX 3050 8GB Prime OC GDDR6">RTX 3050 8GB PRIME OC GDDR6 — 21,600 جنيه</option>
+            <option value="27600" data-name="ASUS RTX 3060 8GB Prime OC GDDR6">RTX 3060 8GB PRIME OC GDDR6 — 27,600 جنيه</option>
+            <option value="27600" data-name="ASUS PRIME RTX 5050 8GB OC GDDR6">PRIME RTX 5050 8GB OC GDDR6 — 27,600 جنيه</option>
+            <option value="21600" data-name="ASUS VENTUS RTX 3060 12GB GDDR6">VENTUS RTX 3060 12GB GDDR6 — 21,600 جنيه</option>
+            <option value="49800" data-name="ASUS RTX 5070 Ti 16GB Twin Edge">RTX 5070 Ti 16GB TWIN EDGE — 49,800 جنيه</option>
+            <option value="53400" data-name="ASUS RTX 5070 12GB Dual OC">RTX 5070 12GB Dual OC — 53,400 جنيه</option>
+            <option value="78000" data-name="ASUS RTX 5070 Ti 16GB TUF OC">RTX 5070 Ti 16GB TUF OC — 78,000 جنيه</option>
+          </optgroup>
+          <optgroup label="MSI / VGA">
+            <option value="18000" data-name="MSI RTX 3050 8GB Dual OC GDDR6">RTX 3050 8GB Dual OC GDDR6 — 18,000 جنيه</option>
+            <option value="27600" data-name="MSI RTX 3060 8GB Dual OC GDDR6">RTX 3060 8GB Dual OC GDDR6 — 27,600 جنيه</option>
+            <option value="9000" data-name="XFX RX 580 8GB AMD Radeon">XFX RX 580 8GB AMD Radeon — 9,000 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="gpu-price">—</div>
+      </div>
+
+      <!-- MOTHERBOARD -->
+      <div class="builder-part-row">
+        <div class="part-icon">🔌</div>
+        <div class="part-label">
+          <span class="part-cat">اللوحة الأم (Motherboard)</span>
+          <span class="part-brand" id="motherboard-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="motherboard-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار اللوحة الأم —</option>
+          <optgroup label="MSI - Intel">
+            <option value="4680" data-name="MSI PRO H610M-E DDR5">PRO H610M-E DDR5 — 4,680 جنيه</option>
+            <option value="5640" data-name="MSI PRO B760M-E DDR4">PRO B760M-E DDR4 — 5,640 جنيه</option>
+            <option value="7680" data-name="MSI B760M GAMING Plus WiFi">B760M GAMING Plus WiFi — 7,680 جنيه</option>
+            <option value="7560" data-name="MSI B760M H DDR5">B760M H DDR5 — 7,560 جنيه</option>
+            <option value="7560" data-name="MSI B760M D3H GEN5">B760M D3H GEN5 — 7,560 جنيه</option>
+            <option value="10800" data-name="MSI B860M DS3H WiFi 6E">B860M DS3H WiFi 6E — 10,800 جنيه</option>
+            <option value="7560" data-name="MSI TUF B760M-PLUS WiFi">TUF B760M-PLUS WiFi — 7,560 جنيه</option>
+          </optgroup>
+          <optgroup label="Gigabyte - Intel">
+            <option value="5760" data-name="Gigabyte B760M H DDR4 1.0">B760M H DDR4 1.0 — 5,760 جنيه</option>
+            <option value="5880" data-name="Gigabyte B760M E DDR4">B760M E DDR4 — 5,880 جنيه</option>
+            <option value="5880" data-name="Gigabyte B760M H DDR5">B760M H DDR5 — 5,880 جنيه</option>
+            <option value="7560" data-name="Gigabyte B760M D3H GEN5">B760M D3H GEN5 — 7,560 جنيه</option>
+            <option value="8040" data-name="Gigabyte B860M GAMING WiFi 6E">B860M GAMING WiFi 6E — 8,040 جنيه</option>
+            <option value="10800" data-name="Gigabyte B860M DS3H WiFi 6E">B860M DS3H WiFi 6E — 10,800 جنيه</option>
+            <option value="12840" data-name="Gigabyte B760 GAMING X DDR4">B760 GAMING X DDR4 — 12,840 جنيه</option>
+            <option value="7500" data-name="Gigabyte B760M AORUS Elite AX">B760M AORUS Elite AX — 7,500 جنيه</option>
+          </optgroup>
+          <optgroup label="ASUS - Intel وAMD">
+            <option value="4440" data-name="ASUS PRIME B650M-A PRO MAX II">PRIME B650M-A PRO MAX II — 4,440 جنيه</option>
+            <option value="6240" data-name="ASUS B860M GAMING WiFi">B860M GAMING WiFi — 6,240 جنيه</option>
+            <option value="6240" data-name="ASUS B850M H DDR4">B850M H DDR4 — 6,240 جنيه</option>
+            <option value="7320" data-name="ASUS Z790 GAMING WiFi">Z790 GAMING WiFi — 7,320 جنيه</option>
+            <option value="6240" data-name="ASUS B550M H">B550M H — 6,240 جنيه</option>
+            <option value="6240" data-name="ASUS B550M GAMING WiFi">B550M GAMING WiFi — 6,240 جنيه</option>
+            <option value="6240" data-name="ASUS B550M-A">B550M-A — 6,240 جنيه</option>
+            <option value="6240" data-name="ASUS B550M-A WiFi">B550M-A WiFi — 6,240 جنيه</option>
+            <option value="6240" data-name="ASUS B550M-A WiFi II">B550M-A WiFi II — 6,240 جنيه</option>
+            <option value="5400" data-name="ASUS B550M-A ARGB">B550M-A ARGB — 5,400 جنيه</option>
+            <option value="7560" data-name="ASUS TUF B760M-PLUS WiFi">TUF B760M-PLUS WiFi — 7,560 جنيه</option>
+            <option value="11160" data-name="ASUS PRIME Z790-P">PRIME Z790-P — 11,160 جنيه</option>
+            <option value="12960" data-name="ASUS PRIME Z790-P WiFi">PRIME Z790-P WiFi — 12,960 جنيه</option>
+            <option value="8040" data-name="ASUS B860M D3H WiFi 6E">B860M D3H WiFi 6E — 8,040 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="motherboard-price">—</div>
+      </div>
+
+      <!-- RAM -->
+      <div class="builder-part-row">
+        <div class="part-icon">💾</div>
+        <div class="part-label">
+          <span class="part-cat">الرامات (RAM)</span>
+          <span class="part-brand" id="ram-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="ram-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الرامات —</option>
+          <optgroup label="RAM DDR4 PC">
+            <option value="3360" data-name="Ram 8GB DDR4 3200MHz — Apacer CL22">Ram 8GB/3200 Apacer CL22 — 3,360 جنيه</option>
+            <option value="6720" data-name="Ram 16GB DDR4 3200MHz — Lexar CL22">Ram 16GB/3200 Lexar CL22 — 6,720 جنيه</option>
+          </optgroup>
+          <optgroup label="RAM DDR4 NOTEBOOK">
+            <option value="6360" data-name="Ram 16GB DDR4 3200MHz NB — Lexar">Ram 16GB/3200 NB Lexar — 6,360 جنيه</option>
+            <option value="16200" data-name="Ram 32GB DDR4 3200MHz NB — Lexar CL22">Ram 32GB/3200 NB Lexar CL22 — 16,200 جنيه</option>
+          </optgroup>
+          <optgroup label="RAM DDR4 VIPER">
+            <option value="3960" data-name="8GB Patriot Viper 3200MHz CL16">8GB Patriot Viper 3200MHz CL16 — 3,960 جنيه</option>
+            <option value="7680" data-name="16GB Patriot Viper 3200MHz CL16">16GB Patriot Viper 3200MHz CL16 — 7,680 جنيه</option>
+            <option value="7800" data-name="16GB Viper CL16 3200MHz — AMD Kit">16GB Viper CL16 3200MHz AMD Kit — 7,800 جنيه</option>
+            <option value="8400" data-name="16GB Viper CL16 3200MHz — RGB Kit">16GB Viper CL16 3200MHz RGB Kit — 8,400 جنيه</option>
+            <option value="17880" data-name="32GB Viper RGB 3200MHz CL16 Kit">32GB Kit Viper RGB 3200MHz CL16 — 17,880 جنيه</option>
+          </optgroup>
+          <optgroup label="RAM DDR5 PC">
+            <option value="7920" data-name="8GB DDR5 5600MHz — King Stone CL46">8GB/5600 King Stone CL46 — 7,920 جنيه</option>
+            <option value="14160" data-name="16GB DDR5 4800MHz — King Stone PC CL40">16GB/4800 King Stone PC CL40 — 14,160 جنيه</option>
+            <option value="15000" data-name="16GB DDR5 5600MHz — Acer PC CL46">16GB/5600 Acer PC CL46 — 15,000 جنيه</option>
+            <option value="15840" data-name="16GB DDR5 5600MHz — Lexar PC CL46">16GB/5600 Lexar PC CL46 — 15,840 جنيه</option>
+            <option value="15960" data-name="16GB DDR5 6000MHz — Twinmos CL36">16GB/6000 Twinmos CL36 — 15,960 جنيه</option>
+            <option value="31800" data-name="32GB DDR5 6400MHz — Viper RGB CL32">32GB DDR5/6400 Viper RGB CL32 — 31,800 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="ram-price">—</div>
+      </div>
+
+      <!-- STORAGE -->
+      <div class="builder-part-row">
+        <div class="part-icon">💿</div>
+        <div class="part-label">
+          <span class="part-cat">التخزين (Storage)</span>
+          <span class="part-brand" id="storage-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="storage-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار التخزين —</option>
+          <optgroup label="Internal Hard Drive Refurbish">
+            <option value="732" data-name="HD 500GB Seagate Refurbish">HD 500GB Seagate Refurbish — 732 جنيه</option>
+            <option value="2400" data-name="HD 1000GB Seagate Refurbish">HD 1000GB Seagate Refurbish — 2,400 جنيه</option>
+            <option value="2940" data-name="HD 1500GB Seagate Refurbish">HD 1500GB Seagate Refurbish — 2,940 جنيه</option>
+            <option value="11400" data-name="HD 6000GB HGST Refurbish">HD 6000GB HGST Refurbish — 11,400 جنيه</option>
+          </optgroup>
+          <optgroup label="SSD">
+            <option value="1350" data-name="120GB Hikvision SATA SSD">120GB Hikvision SSD — 1,350 جنيه</option>
+            <option value="1800" data-name="128GB HIKSEMI SATA SSD">128GB HIKSEMI SSD — 1,800 جنيه</option>
+            <option value="2340" data-name="256GB HIKSEMI SATA SSD">256GB HIKSEMI SSD — 2,340 جنيه</option>
+            <option value="2760" data-name="240GB HIKSEMI NQ100 SATA SSD">240GB HIKSEMI NQ100 SSD — 2,760 جنيه</option>
+            <option value="4200" data-name="240GB Crucial BX500 SATA SSD">240GB Crucial BX500 SSD — 4,200 جنيه</option>
+            <option value="2880" data-name="256GB Lexar NS100 SATA SSD">256GB Lexar NS100 SSD — 2,880 جنيه</option>
+            <option value="4320" data-name="500GB Lexar NS100 SATA SSD">500GB Lexar NS100 SSD — 4,320 جنيه</option>
+            <option value="7080" data-name="500GB Crucial BX500 SATA SSD">500GB Crucial BX500 SSD — 7,080 جنيه</option>
+            <option value="8040" data-name="1TB Lexar NS100 SATA SSD">1TB Lexar NS100 SSD — 8,040 جنيه</option>
+            <option value="11400" data-name="2TB Lexar NS100 SATA SSD">2TB Lexar NS100 SSD — 11,400 جنيه</option>
+            <option value="12600" data-name="2TB Crucial BX500 SATA SSD">2TB Crucial BX500 SSD — 12,600 جنيه</option>
+          </optgroup>
+          <optgroup label="SSD M.2 NVMe">
+            <option value="2880" data-name="256GB HIKSEMI WAVE P NVMe">256GB HIKSEMI WAVE(P) NVMe — 2,880 جنيه</option>
+            <option value="4200" data-name="256GB Lexar NM620 NVMe">256GB Lexar NM620 NVMe — 4,200 جنيه</option>
+            <option value="4020" data-name="512GB HIKSEMI WAVE NVMe">512GB HIKSEMI WAVE NVMe — 4,020 جنيه</option>
+            <option value="4920" data-name="480GB Crucial E100 NVMe Gen4">480GB Crucial E100 NVMe Gen4 — 4,920 جنيه</option>
+            <option value="8700" data-name="1TB Lexar NQ780 NVMe Gen4">1TB Lexar NQ780 NVMe Gen4 — 8,700 جنيه</option>
+            <option value="9000" data-name="1TB Crucial E100 NVMe Gen4">1TB Crucial E100 NVMe Gen4 — 9,000 جنيه</option>
+            <option value="14400" data-name="2TB Crucial E100 NVMe Gen4">2TB Crucial E100 NVMe Gen4 — 14,400 جنيه</option>
+          </optgroup>
+        </select>
+        <div class="part-price" id="storage-price">—</div>
+      </div>
+
+      <!-- CASE -->
+      <div class="builder-part-row">
+        <div class="part-icon">🖥️</div>
+        <div class="part-label">
+          <span class="part-cat">الكيسة (Case)</span>
+          <span class="part-brand" id="case-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="case-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الكيسة —</option>
+          <option value="2640" data-name="Case Xigmatek Sky M II 4 Fan RGB + Power 600W + 80 White Micro">Xigmatek Sky M II 4 Fan RGB + 600W + 80 White Micro — 2,640 جنيه</option>
+          <option value="3420" data-name="Case Xander Hulk Mesh Black 700W PSU ATX ARGB 4 Fan">Xander Hulk Mesh Black 700W PSU ATX ARGB 4 Fan — 3,420 جنيه</option>
+          <option value="3540" data-name="Case Xander Hulk Mesh Black 700W PSU ATX ARGB 4 Fan">Xander Hulk Mesh Black 700W PSU ATX ARGB 4 Fan — 3,540 جنيه</option>
+          <option value="3588" data-name="Case Gamemax Storm 2 AB 6 Fan 650W 80+ white Mid Tower">Gamemax Storm 2 AB 6 Fan 650W 80+ White — 3,588 جنيه</option>
+          <option value="3840" data-name="Case GAMDIAS AURA GC2 Elite 4 ARGB Mid Tower + GP750 PSU">GAMDIAS AURA GC2 Elite 4 ARGB Mid Tower + GP750 PSU — 3,840 جنيه</option>
+          <option value="3960" data-name="Case GAMDIAS AURA GC2 White Elite 4 ARGB Mid Tower + GP750 PSU">GAMDIAS AURA GC2 White Elite 4 ARGB + GP750 PSU — 3,960 جنيه</option>
+          <option value="4320" data-name="Case Gamemax Vista COC AB 5 Fan 750W 80+ white Mid Tower">Gamemax Vista COC AB 5 Fan 750W 80+ — 4,320 جنيه</option>
+          <option value="4320" data-name="Case Gamemax ATHENA M3 White Mid-Tower + Power 600W">Gamemax ATHENA M3 White + 600W — 4,320 جنيه</option>
+          <option value="4740" data-name="Case Gamemax F46 A Fan Mid Tower Black + Power 600W">Gamemax F46 A Fan Mid Tower Black + 600W — 4,740 جنيه</option>
+          <option value="5400" data-name="Case GAMDIAS ATLAS M1 BLACK Two Side Glass + Power 600W">GAMDIAS ATLAS M1 Black Two-Side Glass + 600W — 5,400 جنيه</option>
+          <option value="5640" data-name="Case GAMDIAS ATLAS M1 WHITE Two Side Glass + Power 600W">GAMDIAS ATLAS M1 White Two-Side Glass + 600W — 5,640 جنيه</option>
+          <option value="5700" data-name="Case GAMDIAS ATLAS M1 BLACK 750W 80+ Bronze">GAMDIAS ATLAS M1 Black 750W 80+ Bronze — 5,700 جنيه</option>
+          <option value="5760" data-name="Case Antec CX300 4 Fan ARGB + PSU Atom B750 Bronze Certified">Antec CX300 4 Fan ARGB + B750 Bronze — 5,760 جنيه</option>
+          <option value="6720" data-name="Case COOLER MASTER TD500 MESH V2 600W">Cooler Master TD500 Mesh V2 600W — 6,720 جنيه</option>
+          <option value="8280" data-name="Case COOLER MASTER Elite 690 with wood Tower 600W">Cooler Master Elite 690 with Wood + 600W — 8,280 جنيه</option>
+          <option value="6120" data-name="Case COOLER MASTER Elite 690 White with Wood 600W">Cooler Master Elite 690 White with Wood + 600W — 6,120 جنيه</option>
+          <option value="6720" data-name="Case Antec AX1000 Lite 4 Fan 120M ARGB + Atom G750 Gold Semi-Modular">Antec AX1000 Lite 4 Fan + G750 Gold — 6,720 جنيه</option>
+          <option value="7440" data-name="Case Antec CX700 ARGB 3 Fan 120M + PSU CSK Pro 850W Bronze Semi-Modular">Antec CX700 ARGB 3 Fan + 850W Bronze — 7,440 جنيه</option>
+        </select>
+        <div class="part-price" id="case-price">—</div>
+      </div>
+
+      <!-- PSU -->
+      <div class="builder-part-row">
+        <div class="part-icon">⚡</div>
+        <div class="part-label">
+          <span class="part-cat">الباور سبلاى (PSU)</span>
+          <span class="part-brand" id="psu-brand">لم يُختر بعد</span>
+        </div>
+        <select class="part-select" id="psu-select" onchange="updateBuilder()">
+          <option value="0" data-name="—">— اختار الباور سبلاى (اختياري لو الكيسة فيها) —</option>
+          <option value="0" data-name="مدمج مع الكيسة">✅ مدمج مع الكيسة — 0 جنيه</option>
+          <option value="600" data-name="Power Creative Fan Big">Power Creative Fan Big — 600 جنيه</option>
+          <option value="1680" data-name="Power HULK 600W">Power HULK 600W — 1,680 جنيه</option>
+          <option value="1980" data-name="Power Gamemax 650W 80+">Power Gamemax 650W 80+ — 1,980 جنيه</option>
+          <option value="2370" data-name="Power Gamemax 750W 80+">Power Gamemax 750W 80+ — 2,370 جنيه</option>
+          <option value="2820" data-name="Power Gamemax 650W 80+ Bronze">Power Gamemax 650W 80+ Bronze — 2,820 جنيه</option>
+          <option value="3300" data-name="GAMDIAS HELIOS M2-750B 80% Plus Silver PSU">GAMDIAS HELIOS M2-750B 80 Plus Silver — 3,300 جنيه</option>
+          <option value="4920" data-name="GAMDIAS HELIOS P1A-850G 80% Plus Gold Full Modular PSU">GAMDIAS HELIOS P1A-850G 80 Plus Gold Full Modular — 4,920 جنيه</option>
+          <option value="5400" data-name="Cooler Master MWE 850 Gold V3 NMRP ATX 3.0 EU Cord">Cooler Master MWE 850 Gold V3 ATX 3.0 — 5,400 جنيه</option>
+          <option value="5280" data-name="Cooler Master MWE 750 Gold White 750W ATX 3.0 EU Cord">Cooler Master MWE 750 Gold White ATX 3.0 — 5,280 جنيه</option>
+          <option value="5280" data-name="Antec CSK PRO 1000W Bronze Semi-Modular ATX 3.1">Antec CSK PRO 1000W Bronze Semi-Modular ATX 3.1 — 5,280 جنيه</option>
+          <option value="6600" data-name="Silverstone DA1000 Gold">Silverstone DA1000 Gold — 6,600 جنيه</option>
+          <option value="6720" data-name="GAMDIAS HELIOS P2-1000G 80% Plus Gold PSU ATX 3.0 PCIe">GAMDIAS HELIOS P2-1000G 80 Plus Gold ATX 3.0 — 6,720 جنيه</option>
+          <option value="9960" data-name="Cooler Master MWE 1250 Gold V2 ATX 3.1 A EU Cord">Cooler Master MWE 1250 Gold V2 ATX 3.1 — 9,960 جنيه</option>
+        </select>
+        <div class="part-price" id="psu-price">—</div>
+      </div>
+
+    </div><!-- end builder-rows -->
+
+    <!-- TOTAL BOX -->
+    <div id="builder-total-box">
+      <div class="builder-total-row">
+        <div>
+          <p class="builder-total-label">الإجمالي التقديري (أسعار Sigma Computer)</p>
+          <div id="builder-total-price" class="builder-total-price">0 جنيه</div>
+        </div>
+        <button id="builder-order-btn" class="builder-order-btn" onclick="orderBuild()">
+          💬 اطلب تجميعتك عبر واتساب
+        </button>
+      </div>
+      <div id="builder-summary" class="builder-summary">
+        <p class="builder-summary-label">📋 ملخص الاختيارات:</p>
+        <div id="builder-summary-list" class="builder-summary-list"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <p class="text-gradient footer-brand-title">Infinite Technology</p>
+      <p>متخصصون في تجميع وتوريد أجهزة الكمبيوتر عالية الأداء. Collect. Connect. Create Together.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#products">التجميعات</a></li>
+        <li><a href="#builder">ابني جهازك</a></li>
+        <li><a href="#categories">الأقسام</a></li>
+        <li><a href="#reviews">التقييمات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الدعم</h4>
+      <ul>
+        <li><a href="infinte-tecnologe-warranty-maintenance.html">الضمان والصيانة</a></li>
+        <li><a href="infinte-tecnologe-warranty-maintenance.html">سياسة الاستبدال</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="https://wa.me/201061864303" target="_blank">💬 واتساب</a></li>
+        <li><a href="https://www.facebook.com/share/1BpQWtCgPJ/">📘 فيسبوك</a></li>
+        <li><a href="https://www.instagram.com/infintetenologe?igsh=ZDFjZ2hyMDRjOXF3">📸 انستجرام</a></li>
+        <li><a href="InfinteSpark@gmail.com">✉️ Infinte Spark </a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Infinite Technology. جميع الحقوق محفوظة.</p>
+    <p>صُنع بـ ❤️ في مصر</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
